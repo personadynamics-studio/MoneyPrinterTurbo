@@ -1,0 +1,597 @@
+{
+  "project_id": "digimon-alysion-2026-12-01",
+  "title": "Digimon Alysion 12/01 天梯環境分析",
+  "date": "2026-12-01",
+  "language": "繁體中文",
+  "source_guide": "source.txt",
+  "settings": {
+    "voice_name": "zh-CN-XiaoxiaoNeural-Female",
+    "voice_rate": 1,
+    "font_name": "MicrosoftYaHeiNormal.ttc",
+    "heading_font_name": "MicrosoftYaHeiBold.ttc",
+    "subtitle_font_size": 42
+  },
+  "assets": [
+    {
+      "asset_id": "BT4-048",
+      "name": "戰鬥暴龍獸",
+      "card_number": "BT4-048",
+      "path": "assets/BT4-048.webp",
+      "source_url": "https://alysioncards.com/cards/BT4-048",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT4-048.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT4-091",
+      "name": "混沌獸：瓦爾德臂",
+      "card_number": "BT4-091",
+      "path": "assets/BT4-091.webp",
+      "source_url": "https://alysioncards.com/cards/BT4-091",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT4-091.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT4-062",
+      "name": "尼德霍格獸",
+      "card_number": "BT4-062",
+      "path": "assets/BT4-062.webp",
+      "source_url": "https://alysioncards.com/cards/BT4-062",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT4-062.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BD1-006",
+      "name": "赤晶龍獸",
+      "card_number": "BD1-006",
+      "path": "assets/BD1-006.webp",
+      "source_url": "https://alysioncards.com/cards/BD1-006",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BD1-006.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "SD1-05",
+      "name": "赤晶龍獸",
+      "card_number": "SD1-05",
+      "path": "assets/SD1-05.webp",
+      "source_url": "https://alysioncards.com/cards/SD1-05",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/SD1-05.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BD2-007",
+      "name": "雪女獸",
+      "card_number": "BD2-007",
+      "path": "assets/BD2-007.webp",
+      "source_url": "https://alysioncards.com/cards/BD2-007",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BD2-007.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "SD2-05",
+      "name": "雪女獸",
+      "card_number": "SD2-05",
+      "path": "assets/SD2-05.webp",
+      "source_url": "https://alysioncards.com/cards/SD2-05",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/SD2-05.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT3-031",
+      "name": "帝皇龍獸：龍形態",
+      "card_number": "BT3-031",
+      "path": "assets/BT3-031.webp",
+      "source_url": "https://alysioncards.com/cards/BT3-031",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT3-031.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT3-111",
+      "name": "帝皇龍獸：龍形態",
+      "card_number": "BT3-111",
+      "path": "assets/BT3-111.webp",
+      "source_url": "https://alysioncards.com/cards/BT3-111",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT3-111.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT3-025",
+      "name": "XV獸",
+      "card_number": "BT3-025",
+      "path": "assets/BT3-025.webp",
+      "source_url": "https://alysioncards.com/cards/BT3-025",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT3-025.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT2-049",
+      "name": "木偶獸",
+      "card_number": "BT2-049",
+      "path": "assets/BT2-049.webp",
+      "source_url": "https://alysioncards.com/cards/BT2-049",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT2-049.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BD3-007",
+      "name": "Zephagamon",
+      "card_number": "BD3-007",
+      "path": "assets/BD3-007.webp",
+      "source_url": "https://alysioncards.com/cards/BD3-007",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BD3-007.webp",
+      "note": "原攻略寫 BD03-07；AlysionCards 使用 BD3-007。同名的綠色紙牌版本未採用。",
+      "article_card_number": "BD03-07"
+    },
+    {
+      "asset_id": "BT3-075",
+      "name": "顱骨獸",
+      "card_number": "BT3-075",
+      "path": "assets/BT3-075.webp",
+      "source_url": "https://alysioncards.com/cards/BT3-075",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT3-075.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT3-091",
+      "name": "莉莉絲獸",
+      "card_number": "BT3-091",
+      "path": "assets/BT3-091.webp",
+      "source_url": "https://alysioncards.com/cards/BT3-091",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT3-091.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT4-089",
+      "name": "冥王獸",
+      "card_number": "BT4-089",
+      "path": "assets/BT4-089.webp",
+      "source_url": "https://alysioncards.com/cards/BT4-089",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT4-089.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT3-019",
+      "name": "RagnaLoardmon",
+      "card_number": "BT3-019",
+      "path": "assets/BT3-019.webp",
+      "source_url": "https://alysioncards.com/cards/BT3-019",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT3-019.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT4-115",
+      "name": "光明獸",
+      "card_number": "BT4-115",
+      "path": "assets/BT4-115.webp",
+      "source_url": "https://alysioncards.com/cards/BT4-115",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT4-115.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    },
+    {
+      "asset_id": "BT4-104",
+      "name": "Blinding Ray",
+      "card_number": "BT4-104",
+      "path": "assets/BT4-104.webp",
+      "source_url": "https://alysioncards.com/cards/BT4-104",
+      "download_url": "https://images.alysioncards.com/assets/images/cards/BT4-104.webp",
+      "note": "以 AlysionCards 的 Alysion 卡牌資料對應；圖片為核心卡示意，不是完整牌組截圖。"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "opening",
+      "layout": "cover",
+      "title": "12/01 天梯環境分析",
+      "subtitle": "黃戰暴持續強勢，黑色與藍帝皇龍獸值得關注",
+      "asset_ids": [
+        "BT4-048",
+        "BD3-007",
+        "BT3-031"
+      ],
+      "bullets": [
+        "黃色：競技證據最充分",
+        "黑色與藍帝皇龍獸：值得重新評估",
+        "資源有限：先完成一副能運作的牌組"
+      ],
+      "narration": "今天整理十二月一日的 Digimon Alysion 天梯環境。黃色戰鬥暴龍獸依然有最充分的競技證據，不過黑色與藍色帝皇龍獸，也值得重新評估。這支影片會把天梯收錄、社群賽事、牌組方向和資源投入分開講，最後再整理適合不同玩家的選擇。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/blog/best-decks-master-rank"
+      ],
+      "note": "依使用者提供的 12/01 攻略製作；數據不等於全服使用率或勝率。",
+      "accent": "#EBCB63"
+    },
+    {
+      "scene_id": "ladder-evidence",
+      "layout": "summary",
+      "title": "天梯收錄增加，先分清數據代表甚麼",
+      "subtitle": "截至 12/01 的 Card Nexus 收錄情況",
+      "bullets": [
+        "71 副附有 Master 段位截圖的牌組",
+        "95 副 Master／Diamond 玩家牌組",
+        "103 筆 Master 到達紀錄、45 筆 Diamond 到達紀錄",
+        "附段位證據的 Master 牌組：較昨日新增 14 副"
+      ],
+      "narration": "截至十二月一日，攻略引用的 Card Nexus 資料，包括七十一副附有 Master 段位截圖的牌組，九十五副 Master 或 Diamond 玩家牌組，以及一百零三筆 Master 到達紀錄、四十五筆 Diamond 到達紀錄。相比昨日五十七副，附有證據的 Master 牌組新增十四副。這些是網站收錄數，不能直接解讀為全服使用率或勝率。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/blog/best-decks-master-rank",
+        "https://cardnexus.app/digimon/meta/2026-11-30"
+      ],
+      "note": "收錄牌組、玩家牌組與到達紀錄是不同口徑，不能混用。"
+    },
+    {
+      "scene_id": "community-event",
+      "layout": "table",
+      "title": "首場社群賽事：黑藍也取得前列成績",
+      "subtitle": "11/29｜LDCC Shardbreaker #1｜23 名參賽者",
+      "headers": [
+        "名次",
+        "牌組",
+        "戰績"
+      ],
+      "rows": [
+        [
+          "第一名",
+          "黃戰鬥暴龍獸",
+          "4 勝 0 負"
+        ],
+        [
+          "第二名",
+          "藍帝皇龍獸",
+          "3 勝 1 負"
+        ],
+        [
+          "第三名",
+          "黑 Zephagamon",
+          "3 勝 1 負"
+        ],
+        [
+          "第四名",
+          "黑 Zephagamon",
+          "3 勝 1 負"
+        ],
+        [
+          "第五名",
+          "紅赤晶龍獸",
+          "3 勝 1 負"
+        ]
+      ],
+      "narration": "十一月二十九日舉行的首場社群賽事，共有二十三名玩家參賽。黃色戰鬥暴龍獸以四勝零負奪冠，藍帝皇龍獸拿到第二，黑色 Zephagamon 包辦第三和第四，紅赤晶龍獸第五。這場比賽支持我們重新關注黑色與藍色的競技價值，但賽事環境不同，成績不會混入天梯統計。",
+      "source_urls": [
+        "https://alysioncards.com/guides/ldcc-1-top8"
+      ],
+      "note": "本頁是社群賽事結果，不是天梯勝率。",
+      "accent": "#EBCB63"
+    },
+    {
+      "scene_id": "yellow-core",
+      "layout": "cards",
+      "title": "黃色：戰鬥暴龍獸仍是證據最充分的主流",
+      "subtitle": "兩副已核對 Master 構築的共同核心",
+      "asset_ids": [
+        "BT4-048",
+        "BT4-091"
+      ],
+      "bullets": [
+        "戰鬥暴龍獸 ×4",
+        "混沌獸：瓦爾德臂 ×2",
+        "光明獸 ×2、Blinding Ray ×2",
+        "同核心仍有數碼蛋與成長期比例差異"
+      ],
+      "narration": "先看黃色。戰鬥暴龍獸本身兼具安防攻擊、控制與終結能力，搭配瓦爾德臂，可以再擴大解場。攻略核對的兩副 Master 構築，都用了四張戰鬥暴龍獸、兩張瓦爾德臂、兩張光明獸和兩張 Blinding Ray。不過數碼蛋與成長期仍有差異，同一套核心並不代表每一張卡都要照抄。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-yellow-wargreymon-sugar0306",
+        "https://cardnexus.app/digimon/decks/x-yellow-wargreymon-fwnpkd",
+        "https://cardnexus.app/digimon/decks/x-yellow-wargreymon-homura"
+      ],
+      "note": "核心卡示意，非完整牌組；詳細構築見原攻略來源。",
+      "accent": "#EBCB63"
+    },
+    {
+      "scene_id": "yellow-choices",
+      "layout": "cards",
+      "title": "黃色的構築差異與投入條件",
+      "subtitle": "神聖龍獸型偏向續航及資源運用",
+      "asset_ids": [
+        "BT4-115",
+        "BT4-104"
+      ],
+      "bullets": [
+        "另一方向：神聖龍獸 ×2",
+        "Blinding Ray 增加至 ×3",
+        "已有核心卡：可優先完成",
+        "新手資源不足：不必強行轉黃"
+      ],
+      "narration": "黃色另有加入兩張神聖龍獸，並把 Blinding Ray 增加到三張的方向，偏向續航和資源運用。黃色已有天梯與賽事雙重支持，但完整構築的資源需求高。已經有核心卡，可以優先完成；資源不足的新手，不必只因為環境評價就強行轉黃。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-yellow-wargreymon-sugar0306",
+        "https://cardnexus.app/digimon/decks/x-yellow-wargreymon-fwnpkd",
+        "https://cardnexus.app/digimon/decks/x-yellow-wargreymon-homura"
+      ],
+      "note": "核心卡示意，非完整牌組；詳細構築見原攻略來源。",
+      "accent": "#EBCB63"
+    },
+    {
+      "scene_id": "green-choices",
+      "layout": "cards",
+      "title": "綠色：根據已有核心選擇尼德霍格獸方向",
+      "asset_ids": [
+        "BT4-062"
+      ],
+      "bullets": [
+        "力神比多獸型：估算 6760 CP",
+        "丁香獸型：估算 11000 CP",
+        "番長獅子獸型：估算 10800 CP",
+        "三種方向均有 Master 參考；依已抽到的 SR 選擇"
+      ],
+      "narration": "綠色的構築彈性較高，值得無課和微課玩家考慮。攻略整理了三種 Master 實戰方向：力神比多獸型估算六千七百六十 CP，丁香獸型一萬一千 CP，番長獅子獸型一萬零八百 CP。選擇時先看自己已有的 SR。綠色的部分核心可以透過金幣、預組等方式取得，不必盲目複製最昂貴的一副。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-green-herculeskabuterimon-nidhoggmon-joint010",
+        "https://cardnexus.app/digimon/decks/x-green-nidhoggmon-agptgppt",
+        "https://cardnexus.app/digimon/decks/x-green-bancholeomon-taishioji"
+      ],
+      "note": "以上為個別完整構築估算；代表卡圖不指定未核對的同名卡版本。",
+      "accent": "#79C482"
+    },
+    {
+      "scene_id": "red-choices",
+      "layout": "cards",
+      "title": "紅色：赤晶龍獸適合建立清楚的進攻節奏",
+      "asset_ids": [
+        "BD1-006",
+        "SD1-05"
+      ],
+      "bullets": [
+        "Master：兩種赤晶龍獸 ×4＋2、奧米加獸 ×2",
+        "Diamond I：赤晶龍獸 ×3＋3、奧米加獸 ×1",
+        "馴獸師比例亦有差異",
+        "首場社群賽事第五名"
+      ],
+      "narration": "紅色赤晶龍獸的進攻目標明確，進化曲線也較容易理解，適合新手與無課玩家。Master 參考構築用了兩種赤晶龍獸四加二，奧米加獸兩張；另一副 Diamond 一構築則是三加三，奧米加獸一張，馴獸師比例也不同。它在社群賽事取得第五名，說明入門容易與具備競技上限可以同時成立。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-red-rubeusdramon-cotcg1111",
+        "https://cardnexus.app/digimon/decks/x-red-rubeusdramon-drillmor"
+      ],
+      "note": "核心卡示意，非完整牌組；詳細構築見原攻略來源。",
+      "accent": "#ED7E76"
+    },
+    {
+      "scene_id": "blue-snow",
+      "layout": "cards",
+      "title": "藍色雪女獸：低成本構築值得留意",
+      "asset_ids": [
+        "BD2-007",
+        "SD2-05"
+      ],
+      "bullets": [
+        "混合型：估算 6000 CP",
+        "無課型：估算 4520 CP，已有 Master 參考",
+        "差異包括雪女獸、奧米加獸與選項卡比例",
+        "已抽到核心：不必只因低評價就放棄"
+      ],
+      "narration": "雪女獸是值得重新關注的低成本方向。攻略引用的無課構築，估算四千五百二十 CP，已有登上 Master 的實戰參考。混合型則估算六千 CP。兩者不只終端數量不同，Hammer Spark 和 Cocytus Breath 的比例也有差別。已抽到雪女獸的玩家，不必只因某個網站評價較低就放棄藍色。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-blue-yukinamon-iine",
+        "https://cardnexus.app/digimon/decks/x-blue-yukinamon-f2p-unyorun"
+      ],
+      "note": "展示兩種同名雪女獸；投入張數以原始構築來源為準。",
+      "accent": "#7AB5F5"
+    },
+    {
+      "scene_id": "blue-imperial",
+      "layout": "cards",
+      "title": "藍帝皇龍獸：有成績，轉型仍需看資源",
+      "asset_ids": [
+        "BT3-031",
+        "BT3-111"
+      ],
+      "bullets": [
+        "Master 構築：兩種龍形態 ×3＋2",
+        "機甲龍獸 ×4、恐蜂獸 ×3",
+        "估算 12480 CP",
+        "社群賽事亞軍；不建議只憑單場成績大量轉型"
+      ],
+      "narration": "帝皇龍獸是今天值得重新評估的牌組之一。除了 Master 構築，還拿到了社群賽事亞軍。參考構築用了兩種龍形態三加二、四張機甲龍獸、三張恐蜂獸，完整造價估算一萬兩千四百八十 CP。它和雪女獸的成本差距明顯。已有核心卡值得研究，但不建議只因一次亞軍就大量投入資源轉型。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-blue-imperialdramon-techi-master"
+      ],
+      "note": "核心卡示意，非完整牌組；詳細構築見原攻略來源。",
+      "accent": "#7AB5F5"
+    },
+    {
+      "scene_id": "blue-green-rush",
+      "layout": "cards",
+      "title": "藍綠速攻：不必等完整究極體進化鏈",
+      "asset_ids": [
+        "BT3-025",
+        "BT2-049"
+      ],
+      "bullets": [
+        "V仔獸 ×4、XV獸 ×4、木偶獸 ×2",
+        "Hammer Spark ×4",
+        "估算 5080 CP，已有 Master 參考",
+        "重點：快速安防攻擊；留意被清場後的續航"
+      ],
+      "narration": "藍綠 V仔獸速攻，是另一個值得無課玩家留意的方向。參考構築用了四張 V仔獸、四張 XV獸、兩張木偶獸與四張 Hammer Spark，估算五千零八十 CP。它的優勢是不用等完整究極體進化鏈就能開始攻擊安防；相對要注意被大規模清場後，資源補充和續航是否跟得上。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-blue-green-veemon-aggro-asurura"
+      ],
+      "note": "展示可確認版本的 XV獸與木偶獸；不替未指明的 V仔獸選定卡版。",
+      "accent": "#70C4BA"
+    },
+    {
+      "scene_id": "black-darkhorse",
+      "layout": "cards",
+      "title": "黑 Zephagamon：本日值得留意的黑馬",
+      "asset_ids": [
+        "BD3-007",
+        "BT3-075"
+      ],
+      "bullets": [
+        "Zephagamon ×4、顱骨獸 ×3",
+        "千年獸 ×2、Gogmamon ×3",
+        "估算 12800 CP",
+        "Master 實戰＋社群賽事第三及第四名"
+      ],
+      "narration": "黑色的實戰證據正在增加。這套參考構築用了四張 Zephagamon、三張顱骨獸、兩張千年獸和三張 Gogmamon，估算一萬兩千八百 CP。除了 Master 實戰，黑色還拿到社群賽事第三和第四。攻略亦引用一名玩家由黃色轉玩黑色後，從 Diamond 三升上 Master 的經驗。這是值得繼續觀察的方向，不是完整勝率證明。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-black-zephagamon-hiromunmhr"
+      ],
+      "note": "原稿 BD03-07 對應此資料庫 BD3-007；未使用綠色紙牌版 Zephagamon。",
+      "accent": "#B9B6D6"
+    },
+    {
+      "scene_id": "purple-resource",
+      "layout": "cards",
+      "title": "紫色：莉莉絲獸與冥王獸的資源循環",
+      "asset_ids": [
+        "BT3-091",
+        "BT4-089"
+      ],
+      "bullets": [
+        "莉莉絲獸 ×4、冥王獸 ×3",
+        "選項卡共 15 張",
+        "估算 9720 CP",
+        "操作順序與資源管理要求較高"
+      ],
+      "narration": "紫色已有多副 Master 構築。這副莉莉絲獸與冥王獸參考牌，使用四張莉莉絲獸、三張冥王獸，以及十五張選項卡，估算九千七百二十 CP。它透過資源回收、選項卡連動和墓地資源建立優勢。適合喜歡複雜操作的玩家，但不一定是新手最快建立戰力的選擇。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-purple-lilithmon-plutomon-arnica"
+      ],
+      "note": "核心卡示意，非完整牌組；詳細構築見原攻略來源。",
+      "accent": "#B990E0"
+    },
+    {
+      "scene_id": "mega-control",
+      "layout": "cards",
+      "title": "究極體控制：特殊方向，資源需求高",
+      "asset_ids": [
+        "BT3-019",
+        "BT2-049"
+      ],
+      "bullets": [
+        "木偶獸、神聖龍獸、瓦爾德臂、Ragna 各 ×4",
+        "估算 16760 CP",
+        "透過高階登場效果與控制建立優勢",
+        "資源有限：暫不優先投入"
+      ],
+      "narration": "究極體控制不只依靠完整的成長期到究極體進化鏈，而是透過高階數碼獸的登場效果和控制能力建立優勢。參考構築的木偶獸、神聖龍獸、瓦爾德臂與 RagnaLoardmon 各四張，估算一萬六千七百六十 CP。它已有不同亞型，但費用管理與面對速攻的應對很重要，資源有限的玩家暫時不宜優先投入。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-mega-control-5ivesaronpas"
+      ],
+      "note": "核心卡示意，非完整牌組；詳細構築見原攻略來源。",
+      "accent": "#D7C7AE"
+    },
+    {
+      "scene_id": "construction-costs",
+      "layout": "bars",
+      "title": "造價比較：個別完整構築的估算 CP",
+      "subtitle": "依原文由低至高排列；不等於每位玩家補齊牌組的實際花費",
+      "bars": [
+        {
+          "label": "藍雪女獸（無課）",
+          "value": 4520
+        },
+        {
+          "label": "藍綠速攻",
+          "value": 5080
+        },
+        {
+          "label": "藍雪女獸（混合）",
+          "value": 6000
+        },
+        {
+          "label": "綠力神比多獸＋尼德霍格",
+          "value": 6760
+        },
+        {
+          "label": "紅赤晶龍獸",
+          "value": 8160
+        },
+        {
+          "label": "紫莉莉絲獸＋冥王獸",
+          "value": 9720
+        },
+        {
+          "label": "綠番長獅子獸",
+          "value": 10800
+        },
+        {
+          "label": "綠丁香獸型",
+          "value": 11000
+        },
+        {
+          "label": "藍帝皇龍獸",
+          "value": 12480
+        },
+        {
+          "label": "黑 Zephagamon",
+          "value": 12800
+        },
+        {
+          "label": "黃戰鬥暴龍獸",
+          "value": 14360
+        },
+        {
+          "label": "究極體控制",
+          "value": 16760
+        }
+      ],
+      "narration": "完整造價從四千五百二十 CP 的無課雪女獸，到一萬六千七百六十 CP 的究極體控制，跨度很大。藍綠速攻和綠色力神比多獸方向，也屬於相對低成本的參考。但這是個別完整構築的估算，不代表你還要花同樣多的資源。已有卡牌、預組、活動贈卡和金幣購買，都會改變實際補齊成本。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/decks/x-yellow-wargreymon-sugar0306",
+        "https://cardnexus.app/digimon/decks/x-yellow-wargreymon-fwnpkd",
+        "https://cardnexus.app/digimon/decks/x-yellow-wargreymon-homura",
+        "https://cardnexus.app/digimon/decks/x-green-herculeskabuterimon-nidhoggmon-joint010",
+        "https://cardnexus.app/digimon/decks/x-green-nidhoggmon-agptgppt",
+        "https://cardnexus.app/digimon/decks/x-green-bancholeomon-taishioji",
+        "https://cardnexus.app/digimon/decks/x-red-rubeusdramon-cotcg1111",
+        "https://cardnexus.app/digimon/decks/x-red-rubeusdramon-drillmor",
+        "https://cardnexus.app/digimon/decks/x-blue-yukinamon-iine",
+        "https://cardnexus.app/digimon/decks/x-blue-yukinamon-f2p-unyorun",
+        "https://cardnexus.app/digimon/decks/x-blue-imperialdramon-techi-master",
+        "https://cardnexus.app/digimon/decks/x-blue-green-veemon-aggro-asurura",
+        "https://cardnexus.app/digimon/decks/x-black-zephagamon-hiromunmhr",
+        "https://cardnexus.app/digimon/decks/x-purple-lilithmon-plutomon-arnica",
+        "https://cardnexus.app/digimon/decks/x-mega-control-5ivesaronpas"
+      ],
+      "note": "估算造價不是強度排行，也不是勝率或上分效率排行。"
+    },
+    {
+      "scene_id": "investment-advice",
+      "layout": "summary",
+      "title": "投入建議：先完成一副能運作的牌組",
+      "bullets": [
+        "無課／微課：綠尼德霍格、紅赤晶龍、藍雪女獸、藍綠速攻",
+        "已有核心：再考慮完成黃戰暴，或繼續研究黑色與藍帝皇龍獸",
+        "喜歡資源循環：紫色；高成本進階：究極體控制",
+        "最強、最易上分、最高使用率、最適合無課，是四個不同問題"
+      ],
+      "narration": "最後整理投入方向。無課和微課，可以優先考慮綠尼德霍格、紅赤晶龍獸、藍雪女獸和藍綠速攻。已有核心卡，再評估黃色，或繼續研究黑色與藍帝皇龍獸。喜歡資源循環可看紫色，高成本進階方向才考慮究極體控制。不要因單日環境就頻繁轉牌。尤其資源有限時，先完成一副能運作的牌組，通常比同時持有幾副半成品更有價值。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/blog/best-decks-master-rank"
+      ],
+      "note": "缺少完整勝率及平均對局時間，原攻略沒有量化判定最高上分效率。"
+    },
+    {
+      "scene_id": "sources-and-scope",
+      "layout": "sources",
+      "title": "來源、日期與研究範圍",
+      "bullets": [
+        "資料期：11/25–12/01；正式服 BD01–BD04 環境",
+        "原攻略詳細核對：15 副 Master＋1 副 Diamond",
+        "Card Nexus：Master 資料庫、環境統計與各玩家原始構築",
+        "AlysionCards：社群賽事資料；本片卡圖亦取自其卡牌頁",
+        "Game8 日本攻略、digimon-cg-guide.com",
+        "卡圖 © BANDAI；完整來源連結隨製作專案保存"
+      ],
+      "narration": "本片沿用原攻略的研究範圍，主要是十一月二十五日至十二月一日的公開資料，正式服 BD 一到 BD 四環境。原攻略詳細核對十五副 Master 和一副 Diamond 牌組，並未完成所有收錄牌組的逐卡統計或一百名獨立玩家核對。天梯、非 Master 資料與社群賽事分開處理。完整牌組與資料來源，會保留在專案的來源紀錄中。",
+      "source_urls": [
+        "https://cardnexus.app/digimon/blog/best-decks-master-rank",
+        "https://cardnexus.app/digimon/meta/2026-11-30",
+        "https://alysioncards.com/guides/ldcc-1-top8",
+        "https://game8.jp/digimonalysion/727884",
+        "https://digimon-cg-guide.com/alysion/deck-ranking/"
+      ],
+      "note": "影片文稿依使用者提供的攻略；新增配圖不代表新增天梯統計。"
+    }
+  ]
+}
