@@ -23,9 +23,8 @@ from typing import Callable, Iterator
 from uuid import uuid4
 
 PREPARED_FORMATS = "mov,matroska,avi,mpegts,mpegvideo,ogg,flv,wav,mp3,flac,aac"
-AUDIO_SAMPLE_RATE = 48_000
 SCHEMA_VERSION = 1
-RENDERER_VERSION = "local-ffmpeg-v3"
+RENDERER_VERSION = "local-ffmpeg-v1"
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
 
 
@@ -139,8 +138,8 @@ class RenderSettings:
             if (
                 isinstance(number, bool)
                 or not isinstance(number, (int, float))
-                or not 0 <= number <= 4
                 or not math.isfinite(number)
+                or not 0 <= number <= 4
             ):
                 raise ProjectError(f"{name} must be finite and between 0 and 4")
         return result
@@ -324,8 +323,8 @@ class VideoProject:
             if (
                 isinstance(duration, bool)
                 or not isinstance(duration, (int, float))
-                or not 0 < duration <= 3600
                 or not math.isfinite(duration)
+                or not 0 < duration <= 3600
             ):
                 raise ProjectError(
                     "scene duration must be finite and between 0 and 3600 seconds"
@@ -438,17 +437,14 @@ class VideoProject:
             pass
         return None
 
-    def _verify_source_snapshots(self, spec: dict) -> None:
+    def plan(self, revision: str | None = None) -> list[dict]:
+        spec = self.revision(revision)
         for scene in spec["scenes"]:
             self._asset_path(scene["footage"])
             if scene["audio"]:
                 self._asset_path(scene["audio"])
         if spec["bgm"]:
             self._asset_path(spec["bgm"])
-
-    def plan(self, revision: str | None = None) -> list[dict]:
-        spec = self.revision(revision)
-        self._verify_source_snapshots(spec)
         parent = (
             {
                 stage.key: stage.fingerprint
@@ -570,7 +566,6 @@ class VideoProject:
                 cancel.unlink(missing_ok=True)
             status["state"] = "running"
             status.pop("error", None)
-            status.pop("failed_stage", None)
             _atomic_json(folder / "status.json", status)
             results = {}
             current_stage = None
@@ -583,7 +578,7 @@ class VideoProject:
                     raise ProjectError(
                         "FFmpeg toolchain changed; create a revision to rebuild with its new fingerprint"
                     )
-                self._verify_source_snapshots(spec)
+                self.plan(revision)  # Verify source snapshots before starting.
                 for stage in stage_graph(spec):
                     current_stage = stage.key
                     if cancel.exists():
@@ -616,22 +611,8 @@ class VideoProject:
                             **results["export"],
                         }
                         _atomic_json(self.directory / "project.json", metadata)
-                    scene_clips = []
-                    for scene in spec["scenes"]:
-                        scene_id = scene["id"]
-                        clip = results[f"{scene_id}:scene"]
-                        scene_clips.append(
-                            {
-                                "scene_id": scene_id,
-                                "path": clip["path"],
-                                "sha256": clip["sha256"],
-                            }
-                        )
                     status.update(
-                        state="succeeded",
-                        promoted=promoted,
-                        export=results["export"],
-                        scene_clips=scene_clips,
+                        state="succeeded", promoted=promoted, export=results["export"]
                     )
                     _atomic_json(folder / "status.json", status)
                 return status
@@ -695,7 +676,7 @@ class VideoProject:
                         "-f",
                         "lavfi",
                         "-i",
-                        f"anullsrc=r={AUDIO_SAMPLE_RATE}:cl=stereo",
+                        "anullsrc=r=48000:cl=stereo",
                         "-t",
                         str(scene["duration"]),
                     ]
@@ -707,7 +688,7 @@ class VideoProject:
                         "-af",
                         f"volume={settings.narration_volume}",
                         "-ar",
-                        str(AUDIO_SAMPLE_RATE),
+                        "48000",
                         "-ac",
                         "2",
                         "-c:a",
@@ -744,18 +725,7 @@ class VideoProject:
                 duration = self._read(Path(results[f"{scene['id']}:timing"]["path"]))[
                     "duration"
                 ]
-                # Recover the exact PCM sample count before rounding to a video frame.
-                sample_count = round(duration * AUDIO_SAMPLE_RATE)
-                frame_count = math.ceil(sample_count * settings.fps / AUDIO_SAMPLE_RATE)
-                scene_duration = frame_count / settings.fps
-                # Cover the target in display coordinates before setting square pixels.
-                width, height = settings.width, settings.height
-                display_aspect = "if(gt(sar,0),dar,a)"
-                vf = (
-                    f"scale=w='max({width},2*ceil({height}*{display_aspect}/2))':"
-                    f"h='max({height},2*ceil({width}/{display_aspect}/2))',"
-                    f"crop={width}:{height},setsar=1,fps={settings.fps}"
-                )
+                vf = f"scale={settings.width}:{settings.height}:force_original_aspect_ratio=increase,crop={settings.width}:{settings.height},setsar=1,fps={settings.fps}"
                 self._run(
                     base
                     + [
@@ -773,27 +743,20 @@ class VideoProject:
                         "1:a:0",
                         "-vf",
                         vf,
-                        "-af",
-                        "apad",
                         "-t",
-                        str(scene_duration),
+                        str(duration),
                         "-c:v",
                         "libx264",
                         "-preset",
                         "veryfast",
                         "-pix_fmt",
                         "yuv420p",
-                        # Avoid video DTS overlap when stream-copying short scenes together.
-                        "-bf",
-                        "0",
                         "-c:a",
                         "aac",
                         "-ar",
-                        str(AUDIO_SAMPLE_RATE),
+                        "48000",
                         "-ac",
                         "2",
-                        "-movie_timescale",
-                        str(math.lcm(AUDIO_SAMPLE_RATE, settings.fps)),
                         "-movflags",
                         "+faststart",
                         str(output),
@@ -867,7 +830,7 @@ class VideoProject:
                 shutil.copyfile(results["assembly"]["path"], output)
             if cancel.exists():
                 raise RenderCancelled("revision cancelled")
-            with output.open("r+b") as completed:
+            with output.open("rb") as completed:
                 os.fsync(completed.fileno())
             record = {
                 "fingerprint": stage.fingerprint,

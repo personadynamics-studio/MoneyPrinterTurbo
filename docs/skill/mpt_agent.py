@@ -31,20 +31,14 @@ SUPPORTED_SOURCES = {
     "pexels",
     "pixabay",
     "coverr",
-    "aigei",
     "wavespeed",
     "volcengine_seedance",
     "ofox",
     "metaso_minimax",
     "muapi",
-    "useapi",
-    "infistar",
-    "jalapeno",
     # Keep this list aligned with ``_CLI_VIDEO_SOURCES`` in cli.py. A source that
     # the CLI accepts must not be rejected here as unsupported.
     "openai_image",
-    "codex_image",
-    "useapi_image",
     "local",
 }
 VOLCENGINE_ARK_API_KEY_URL = (
@@ -52,13 +46,6 @@ VOLCENGINE_ARK_API_KEY_URL = (
 )
 OFOX_API_KEY_URL = "https://ofox.ai"
 MUAPI_API_KEY_URL = "https://muapi.ai"
-USEAPI_TOKEN_URL = (
-    "https://useapi.net/docs/start-here/setup-useapi"
-    "?utm_source=moneyprinterturbo&utm_medium=referral"
-    "&utm_campaign=mpt-integration"
-)
-INFISTAR_VIDEO_API_KEY_URL = "https://infistar.cc/keys"
-JALAPENO_API_KEY_URL = "https://www.jalapeno-cloud.ai/MoneyPrinterTurbo"
 PEXELS_API_KEY_URL = "https://www.pexels.com/api/"
 PEXELS_VALIDATION_URL = "https://api.pexels.com/v1/collections?per_page=1"
 PEXELS_API_KEY_HELP_URL = (
@@ -90,14 +77,11 @@ RECOMMENDED_LLM_PROVIDERS = {
 # to a local server, LiteLLM resolves credentials through its own environment,
 # ``claude_code`` consumes the Claude subscription through the locally
 # logged-in ``claude`` CLI, and ``kimi_code`` consumes the Kimi Code plan
-# through the OAuth credentials the WebUI sign-in stores in config.toml.
-# ``openai_codex`` and ``openai_chatgpt`` use separate local credential files.
-# Keep this set aligned with the ``requires_api_key=False`` entries of
+# through the OAuth credentials the WebUI sign-in stores in config.toml. Keep
+# this set aligned with the ``requires_api_key=False`` entries of
 # ``app/models/llm_provider.py``; asking the user for a key that the provider
 # never reads leaves the Skill stuck.
-KEYLESS_LLM_PROVIDERS = {
-    "ollama", "litellm", "claude_code", "kimi_code", "openai_codex", "openai_chatgpt"
-}
+KEYLESS_LLM_PROVIDERS = {"ollama", "litellm", "claude_code", "kimi_code"}
 CUSTOM_OPENAI_PROVIDER = "oneapi"
 
 # Hidden providers such as Qwen, Azure, and Grok remain usable when already
@@ -188,20 +172,10 @@ def ensure_project(root: Path) -> None:
     log("project download completed")
 
 
-def runtime_root(root: Path) -> Path:
-    """Match the CLI's MPT_HOME resolution from its project working directory."""
-    override = os.environ.get("MPT_HOME", "").strip()
-    if not override:
-        return root
-    target = Path(override).expanduser()
-    return (target if target.is_absolute() else root / target).resolve()
-
-
 def ensure_config(root: Path) -> Path:
     """Create the initial configuration without overwriting an existing file."""
-    config_path = runtime_root(root) / "config.toml"
+    config_path = root / "config.toml"
     if not config_path.exists():
-        config_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(root / "config.example.toml", config_path)
         log(f"created configuration file: {config_path}")
     return config_path
@@ -227,22 +201,10 @@ def _plain_config_value(text: str, key: str) -> str:
 def _replace_config_value(text: str, key: str, value: object) -> str:
     """Replace one active field while preserving the configuration layout."""
     pattern = re.compile(rf"(?m)^({re.escape(key)}\s*=\s*).*$")
-    match = pattern.search(text)
-    if match is None:
+    if not pattern.search(text):
         raise SkillError(f"configuration field not found in config.toml: {key}")
-    value_start = match.start() + len(match.group(1))
-    value_end = match.end()
-    while True:
-        try:
-            tomllib.loads("replacement = " + text[value_start:value_end])
-            break
-        except tomllib.TOMLDecodeError as exc:
-            next_line = text.find("\n", value_end + 1)
-            if value_end == len(text):
-                raise SkillError("configuration field is not valid TOML") from exc
-            value_end = len(text) if next_line < 0 else next_line
     encoded = json.dumps(value, ensure_ascii=False)
-    return text[:value_start] + encoded + text[value_end:]
+    return pattern.sub(lambda match: f"{match.group(1)}{encoded}", text, count=1)
 
 
 def _has_configured_value(value: str) -> bool:
@@ -284,9 +246,6 @@ def apply_environment_config(config_path: Path) -> None:
         "MPT_METASO_MINIMAX_API_KEY", ""
     ).strip()
     muapi_key = os.environ.get("MPT_MUAPI_API_KEY", "").strip()
-    useapi_token = os.environ.get("MPT_USEAPI_TOKEN", "").strip()
-    infistar_video_key = os.environ.get("MPT_INFISTAR_VIDEO_API_KEY", "").strip()
-    jalapeno_video_key = os.environ.get("MPT_JALAPENO_VIDEO_API_KEY", "").strip()
     if not any(
         (
             provider,
@@ -298,15 +257,12 @@ def apply_environment_config(config_path: Path) -> None:
             ofox_key,
             metaso_minimax_key,
             muapi_key,
-            useapi_token,
-            infistar_video_key,
-            jalapeno_video_key,
         )
     ):
         return
 
     text = config_path.read_text(encoding="utf-8")
-    current_provider = (_plain_config_value(text, "llm_provider") or "moonshot").lower()
+    current_provider = _plain_config_value(text, "llm_provider") or "moonshot"
     provider = provider or current_provider
     changes: list[str] = []
     if os.environ.get("MPT_LLM_PROVIDER", "").strip():
@@ -340,15 +296,6 @@ def apply_environment_config(config_path: Path) -> None:
     if muapi_key:
         text = _replace_config_value(text, "muapi_api_key", muapi_key)
         changes.append("muapi_api_key")
-    if useapi_token:
-        text = _replace_config_value(text, "useapi_api_token", useapi_token)
-        changes.append("useapi_api_token")
-    if infistar_video_key:
-        text = _replace_config_value(text, "infistar_video_api_key", infistar_video_key)
-        changes.append("infistar_video_api_key")
-    if jalapeno_video_key:
-        text = _replace_config_value(text, "jalapeno_video_api_key", jalapeno_video_key)
-        changes.append("jalapeno_video_api_key")
     config_path.write_text(text, encoding="utf-8")
     log("updated configuration fields: " + ", ".join(changes))
 
@@ -385,7 +332,7 @@ def reuse_existing_llm_provider(config_path: Path) -> str:
     values are inspected in memory and are never logged.
     """
     text = config_path.read_text(encoding="utf-8")
-    current_provider = (_plain_config_value(text, "llm_provider") or "moonshot").lower()
+    current_provider = _plain_config_value(text, "llm_provider") or "moonshot"
     if _provider_is_ready(text, current_provider):
         return current_provider
 
@@ -418,38 +365,19 @@ def has_cli_option(cli_args: list[str], option: str) -> bool:
     return any(item == option or item.startswith(f"{option}=") for item in cli_args)
 
 
-def _last_cli_value(cli_args: list[str], option: str) -> str:
-    value = ""
-    for index, item in enumerate(cli_args):
-        if item == option and index + 1 < len(cli_args):
-            value = cli_args[index + 1]
-        elif item.startswith(f"{option}="):
-            value = item.split("=", 1)[1]
-    return value.strip()
-
-
-def _requires_llm(cli_args: list[str]) -> bool:
-    # Match task.generate_script and the local-material terms bypass.
-    return not _last_cli_value(cli_args, "--video-script") or (
-        selected_video_source(cli_args) != "local"
-        and not _last_cli_value(cli_args, "--video-terms")
-    )
-
-
 def missing_config(config_path: Path, cli_args: list[str]) -> tuple[str, list[str]]:
     """Return the active provider and only the fields required by this run."""
     text = config_path.read_text(encoding="utf-8")
-    provider = (_plain_config_value(text, "llm_provider") or "moonshot").lower()
+    provider = _plain_config_value(text, "llm_provider") or "moonshot"
     missing: list[str] = []
-    needs_llm = _requires_llm(cli_args)
-    if needs_llm and provider not in KEYLESS_LLM_PROVIDERS and not _has_configured_value(
+    if provider not in KEYLESS_LLM_PROVIDERS and not _has_configured_value(
         _plain_config_value(text, f"{provider}_api_key")
     ):
         missing.append(f"{provider}_api_key")
-    if needs_llm and provider == "kimi_code" and not _provider_is_ready(text, provider):
+    if provider == "kimi_code" and not _provider_is_ready(text, provider):
         # 无 Key 可填，缺失的是 WebUI 登录动作而不是配置字段。
         missing.append("kimi_code_sign_in")
-    if needs_llm and provider == CUSTOM_OPENAI_PROVIDER:
+    if provider == CUSTOM_OPENAI_PROVIDER:
         for suffix in ("base_url", "model_name"):
             field = f"{provider}_{suffix}"
             if not _has_configured_value(_plain_config_value(text, field)):
@@ -467,19 +395,14 @@ def missing_config(config_path: Path, cli_args: list[str]) -> tuple[str, list[st
         # 与运行时 Provider 保持完全一致的凭据优先级，避免 Skill 预检通过后
         # 主程序却读取了另一把 Key。ARK_API_KEY 语义过于宽泛，明确不再兼容。
         value = (
-            _plain_config_value(text, "volcengine_seedance_api_key").strip()
+            _plain_config_value(text, "volcengine_seedance_api_key")
             or os.environ.get("VOLCENGINE_ARK_API_KEY", "").strip()
-            or _plain_config_value(text, "volcengine_api_key").strip()
+            or _plain_config_value(text, "volcengine_api_key")
         )
         if not _has_configured_value(value):
             missing.append("volcengine_seedance_api_key")
         if not has_cli_option(cli_args, "--confirm-seedance-charge"):
             missing.append("confirm_seedance_charge")
-    elif source == "aigei":
-        if not _has_configured_value(_plain_config_value(text, "aigei_api_key")):
-            missing.append("aigei_api_key")
-        if not has_cli_option(cli_args, "--confirm-aigei-charge"):
-            missing.append("confirm_aigei_charge")
     elif source == "wavespeed":
         # WaveSpeed 的运行时凭据只来自 wavespeed_api_keys，没有环境变量回退，
         # 这里保持同一口径。按次计费的生成源还必须显式确认收费。
@@ -493,7 +416,7 @@ def missing_config(config_path: Path, cli_args: list[str]) -> tuple[str, list[st
         # 与运行时 Provider 保持完全一致的凭据优先级：配置键优先，其次是
         # 语义明确的 OFOX_API_KEY 环境变量。
         value = (
-            _plain_config_value(text, "ofox_api_key").strip()
+            _plain_config_value(text, "ofox_api_key")
             or os.environ.get("OFOX_API_KEY", "").strip()
         )
         if not _has_configured_value(value):
@@ -504,7 +427,7 @@ def missing_config(config_path: Path, cli_args: list[str]) -> tuple[str, list[st
         # 秘塔 Key 与 MiniMax 官方 LLM Key 不互通，Skill 必须沿用运行时的
         # 独立配置优先级，不能因为已经配置 minimax_api_key 就误判为可用。
         value = (
-            _plain_config_value(text, "metaso_minimax_api_key").strip()
+            _plain_config_value(text, "metaso_minimax_api_key")
             or os.environ.get("METASO_MINIMAX_API_KEY", "").strip()
         )
         if not _has_configured_value(value):
@@ -513,60 +436,13 @@ def missing_config(config_path: Path, cli_args: list[str]) -> tuple[str, list[st
             missing.append("confirm_metaso_minimax_charge")
     elif source == "muapi":
         value = (
-            _plain_config_value(text, "muapi_api_key").strip()
+            _plain_config_value(text, "muapi_api_key")
             or os.environ.get("MUAPI_API_KEY", "").strip()
         )
         if not _has_configured_value(value):
             missing.append("muapi_api_key")
         if not has_cli_option(cli_args, "--confirm-muapi-charge"):
             missing.append("confirm_muapi_charge")
-    elif source in {"useapi", "useapi_image"}:
-        # Same order as useapi.get_api_key: the config key, then USEAPI_TOKEN.
-        # Video and image sources share one token.
-        value = (
-            _plain_config_value(text, "useapi_api_token").strip()
-            or os.environ.get("USEAPI_TOKEN", "").strip()
-        )
-        if not _has_configured_value(value):
-            missing.append("useapi_api_token")
-        # Videos and Kling images spend credits on the user's own account;
-        # Nano Banana images do not, so they need no charge confirmation.
-        spends_credits = source == "useapi" or _plain_config_value(
-            text, "useapi_image_model"
-        ).strip().startswith("kling-")
-        if spends_credits and not has_cli_option(
-            cli_args, "--confirm-useapi-charge"
-        ):
-            missing.append("confirm_useapi_charge")
-    elif source == "infistar":
-        # 视频凭据独立于同品牌 LLM，预检必须与 infistar_video.get_api_key 一致。
-        value = (
-            _plain_config_value(text, "infistar_video_api_key").strip()
-            or os.environ.get("INFISTAR_VIDEO_API_KEY", "").strip()
-        )
-        if not _has_configured_value(value):
-            missing.append("infistar_video_api_key")
-        if not has_cli_option(cli_args, "--confirm-infistar-charge"):
-            missing.append("confirm_infistar_charge")
-    elif source == "jalapeno":
-        value = (
-            _plain_config_value(text, "jalapeno_video_api_key").strip()
-            or os.environ.get("JALAPENO_VIDEO_API_KEY", "").strip()
-            or _plain_config_value(text, "jalapeno_api_key").strip()
-        )
-        # 同时缺少 LLM 和视频凭据时，只索取一次可共享的大模型 Key。
-        if not _has_configured_value(value) and "jalapeno_api_key" not in missing:
-            missing.append("jalapeno_video_api_key")
-        if not has_cli_option(cli_args, "--confirm-jalapeno-charge"):
-            missing.append("confirm_jalapeno_charge")
-    elif source == "codex_image":
-        if not _has_configured_value(_plain_config_value(text, "codex_image_model_name")):
-            missing.append("codex_image_model_name")
-        # This bootstrap helper runs without application dependencies. Presence
-        # is only a hint; the runtime validates/decrypts the shared session.
-        connected = (config_path.parent / "storage" / "auth" / "openai_codex.bin").is_file()
-        if not connected:
-            missing.append("codex_sign_in")
     elif source == "openai_image":
         # 与运行时的 is_openai_image_enabled() 保持一致：文生图素材源只要求端点
         # 与模型名。完全本地的 ComfyUI/SD 网关允许不配置 API Key，因此这里不
@@ -590,13 +466,10 @@ def report_missing_config(provider: str, missing: list[str]) -> int:
     if any(
         field.endswith("_api_key")
         and field not in {
-            "aigei_api_key",
             "volcengine_seedance_api_key",
             "ofox_api_key",
             "metaso_minimax_api_key",
             "muapi_api_key",
-            "infistar_video_api_key",
-            "jalapeno_video_api_key",
         }
         for field in missing
     ):
@@ -619,8 +492,6 @@ def report_missing_config(provider: str, missing: list[str]) -> int:
             "openai_image_base_url, openai_image_model (the API key is optional "
             "for local gateways)"
         )
-    if "codex_sign_in" in missing:
-        print("CODEX_SIGN_IN_REQUIRED=Open Codex account settings in the WebUI and sign in once for text and images")
     if "pexels_api_keys" in missing:
         print(f"PEXELS_API_KEY_URL={PEXELS_API_KEY_URL}")
         print(f"PEXELS_API_KEY_HELP_URL={PEXELS_API_KEY_HELP_URL}")
@@ -636,10 +507,6 @@ def report_missing_config(provider: str, missing: list[str]) -> int:
         print("SEEDANCE_CHARGE_CONFIRMATION_REQUIRED=--confirm-seedance-charge")
     if "confirm_wavespeed_charge" in missing:
         print("WAVESPEED_CHARGE_CONFIRMATION_REQUIRED=--confirm-wavespeed-charge")
-    if "aigei_api_key" in missing:
-        print("AIGEI_API_KEY_URL=https://www.aigei.com/open/console/apikey")
-    if "confirm_aigei_charge" in missing:
-        print("AIGEI_CHARGE_CONFIRMATION_REQUIRED=--confirm-aigei-charge")
     if "ofox_api_key" in missing:
         print(f"OFOX_API_KEY_URL={OFOX_API_KEY_URL}")
         print("OFOX_API_KEY_ENV=MPT_OFOX_API_KEY")
@@ -657,22 +524,6 @@ def report_missing_config(provider: str, missing: list[str]) -> int:
         print("MUAPI_API_KEY_ENV=MPT_MUAPI_API_KEY")
     if "confirm_muapi_charge" in missing:
         print("MUAPI_CHARGE_CONFIRMATION_REQUIRED=--confirm-muapi-charge")
-    if "useapi_api_token" in missing:
-        print(f"USEAPI_TOKEN_URL={USEAPI_TOKEN_URL}")
-        print("USEAPI_TOKEN_ENV=MPT_USEAPI_TOKEN")
-    if "confirm_useapi_charge" in missing:
-        print("USEAPI_CHARGE_CONFIRMATION_REQUIRED=--confirm-useapi-charge")
-    if "infistar_video_api_key" in missing:
-        print(f"INFISTAR_VIDEO_API_KEY_URL={INFISTAR_VIDEO_API_KEY_URL}")
-        print("INFISTAR_VIDEO_API_KEY_ENV=MPT_INFISTAR_VIDEO_API_KEY")
-    if "confirm_infistar_charge" in missing:
-        print("INFISTAR_CHARGE_CONFIRMATION_REQUIRED=--confirm-infistar-charge")
-    if "jalapeno_video_api_key" in missing or "jalapeno_api_key" in missing:
-        print(f"JALAPENO_API_KEY_URL={JALAPENO_API_KEY_URL}")
-    if "jalapeno_video_api_key" in missing:
-        print("JALAPENO_VIDEO_API_KEY_ENV=MPT_JALAPENO_VIDEO_API_KEY")
-    if "confirm_jalapeno_charge" in missing:
-        print("JALAPENO_CHARGE_CONFIRMATION_REQUIRED=--confirm-jalapeno-charge")
     print("Request only the listed values, set the environment variables, and rerun the same command.")
     return NEEDS_INPUT_EXIT_CODE
 
@@ -691,8 +542,8 @@ def _validate_pexels_key(api_key: str) -> str:
     """
     Return ``valid``, ``rejected``, or ``unknown`` for a Pexels key.
 
-    HTTP 401 and 403 responses reject credentials. Rate limits, network and
-    server errors return unknown so temporary failures cannot remove a key.
+    HTTP 401, 403, and rate-limited 429 responses make a key unusable for this
+    run. Network and server errors return unknown so the configuration is kept.
     """
     # Curated and popular search requests may hit a public cache and return 200
     # without valid authorization. My Collections is account-specific, requires
@@ -708,7 +559,7 @@ def _validate_pexels_key(api_key: str) -> str:
         with urllib.request.urlopen(request, timeout=15) as response:
             return "valid" if 200 <= response.status < 300 else "unknown"
     except urllib.error.HTTPError as exc:
-        if exc.code in {401, 403}:
+        if exc.code in {401, 403, 429}:
             return "rejected"
         return "unknown"
     except (TimeoutError, urllib.error.URLError):
@@ -721,7 +572,7 @@ def validate_pexels_config(config_path: Path, cli_args: list[str]) -> bool:
 
     Downstream code selects configured keys randomly. Keeping rejected keys can
     cause intermittent 401 responses and missing material results. If at least
-    one key is verified, remove only explicitly rejected keys. If validation is impossible
+    one key is verified, retain only verified keys. If validation is impossible
     because of a transient network failure, keep the original configuration.
     """
     if selected_video_source(cli_args) != "pexels":
@@ -733,23 +584,20 @@ def validate_pexels_config(config_path: Path, cli_args: list[str]) -> bool:
         return False
 
     valid_keys: list[str] = []
-    retained_keys: list[str] = []
     rejected_count = 0
     unknown_count = 0
     for api_key in keys:
         status = _validate_pexels_key(api_key)
         if status == "valid":
             valid_keys.append(api_key)
-            retained_keys.append(api_key)
         elif status == "rejected":
             rejected_count += 1
         else:
             unknown_count += 1
-            retained_keys.append(api_key)
 
     if valid_keys:
-        if retained_keys != keys:
-            text = _replace_config_value(text, "pexels_api_keys", retained_keys)
+        if valid_keys != keys:
+            text = _replace_config_value(text, "pexels_api_keys", valid_keys)
             config_path.write_text(text, encoding="utf-8")
         log(
             "Pexels key validation completed: "
@@ -838,7 +686,7 @@ def generate_video(
     run_checked([uv, "sync", "--frozen"], cwd=root)
 
     task_id = str(uuid.uuid4())
-    task_dir = runtime_root(root) / "storage" / "tasks" / task_id
+    task_dir = root / "storage" / "tasks" / task_id
     log_dir = root / ".agent-logs" / "moneyprinterturbo-video"
     log_dir.mkdir(parents=True, exist_ok=True)
     log_path = log_dir / f"run-{task_id}.log"
@@ -879,31 +727,15 @@ def generate_video(
     ]
     log(f"starting video generation, task ID: {task_id}")
     log(f"full generation log: {log_path}")
-    try:
-        with log_path.open("w", encoding="utf-8") as log_file:
-            result = subprocess.run(
-                command,
-                cwd=root,
-                stdout=log_file,
-                stderr=subprocess.STDOUT,
-                text=True,
-                check=False,
-            )
-    except OSError as exc:
-        error = f"video generation could not start: {exc}; log: {log_path}"
-        write_result_manifest(
-            root,
-            {
-                "status": "failed",
-                "subject": subject,
-                "task_id": task_id,
-                "task_dir": str(task_dir.resolve()),
-                "log_file": str(log_path.resolve()),
-                "video_files": [],
-                "error": error,
-            },
+    with log_path.open("w", encoding="utf-8") as log_file:
+        result = subprocess.run(
+            command,
+            cwd=root,
+            stdout=log_file,
+            stderr=subprocess.STDOUT,
+            text=True,
+            check=False,
         )
-        raise SkillError(error) from exc
     if result.returncode != 0:
         tail = log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-30:]
         if tail:

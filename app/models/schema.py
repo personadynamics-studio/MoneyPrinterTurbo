@@ -1,16 +1,9 @@
 import warnings
 from enum import Enum
-from typing import Annotated, Any, List, Literal, Optional, Union
+from typing import Any, List, Literal, Optional, Union
 
 import pydantic
-from pydantic import (
-    AfterValidator,
-    BaseModel,
-    BeforeValidator,
-    ConfigDict,
-    Field,
-    StrictBool,
-)
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.config import config
 
@@ -58,11 +51,6 @@ class VideoFitMode(str, Enum):
 
     cover = "cover"
     contain = "contain"
-
-
-class ImageMotion(str, Enum):
-    static = "static"
-    zoom = "zoom"
 
 
 SubtitleDisplayMode = Literal["sentence", "word_by_word"]
@@ -118,10 +106,9 @@ class VideoParams(BaseModel):
     video_subject: str
     video_script: str = ""  # Script used to generate the video
     video_terms: Optional[str | List[str]] = None  # Keywords used to generate the video
-    video_aspect: Optional[VideoAspect] = VideoAspect.portrait
+    video_aspect: Optional[VideoAspect] = VideoAspect.portrait.value
     video_fit_mode: VideoFitMode = VideoFitMode.cover
-    image_motion: ImageMotion = ImageMotion.zoom
-    video_concat_mode: Optional[VideoConcatMode] = VideoConcatMode.random
+    video_concat_mode: Optional[VideoConcatMode] = VideoConcatMode.random.value
     video_transition_mode: Optional[VideoTransitionMode] = None
     video_clip_duration: int = Field(default=5, ge=1)
     video_clip_speed: Optional[float] = 1.0
@@ -176,43 +163,10 @@ class VideoParams(BaseModel):
     custom_system_prompt: str = Field(default="", max_length=8000)
 
 
-# The voice of /videos, /audio and /subtitle requests that leave voice_name out
-# or send it as null. Optional[str] accepts null, and a null voice_name failed
-# the task with "'NoneType' object has no attribute 'strip'" when it reached
-# TTS, for /videos after the script and terms LLM calls. An empty or
-# whitespace-only voice_name also failed at TTS, after the LLM calls for
-# /videos, with Edge TTS's "Invalid voice ''.".
-DEFAULT_REQUEST_VOICE_NAME = "zh-CN-XiaoxiaoNeural-Female"
-
-
-def _default_null_request_voice(value: Any) -> Any:
-    if value is None or (isinstance(value, str) and not value.strip()):
-        return DEFAULT_REQUEST_VOICE_NAME
-    return value
-
-
-RequestVoiceName = Annotated[
-    Optional[str], BeforeValidator(_default_null_request_voice)
-]
-
-
-def _reject_blank_request_script(value: str) -> str:
-    if not value.strip():
-        raise ValueError("cannot be blank")
-    return value
-
-
-# The script of /audio and /subtitle requests. These endpoints narrate a script
-# the client sends and have no video_subject to write one from, so an empty or
-# whitespace-only script was queued and then failed the task with
-# "'AudioRequest' object has no attribute 'video_subject'".
-RequestScript = Annotated[str, AfterValidator(_reject_blank_request_script)]
-
-
 class SubtitleRequest(BaseModel):
-    video_script: RequestScript
+    video_script: str
     video_language: Optional[str] = ""
-    voice_name: RequestVoiceName = DEFAULT_REQUEST_VOICE_NAME
+    voice_name: Optional[str] = "zh-CN-XiaoxiaoNeural-Female"
     voice_volume: Optional[float] = Field(default=1.0, allow_inf_nan=False)
     voice_rate: Optional[float] = Field(default=1.2, allow_inf_nan=False)
     bgm_type: Optional[str] = "random"
@@ -237,9 +191,9 @@ class SubtitleRequest(BaseModel):
 
 
 class AudioRequest(BaseModel):
-    video_script: RequestScript
+    video_script: str
     video_language: Optional[str] = ""
-    voice_name: RequestVoiceName = DEFAULT_REQUEST_VOICE_NAME
+    voice_name: Optional[str] = "zh-CN-XiaoxiaoNeural-Female"
     voice_volume: Optional[float] = Field(default=1.0, allow_inf_nan=False)
     voice_rate: Optional[float] = Field(default=1.2, allow_inf_nan=False)
     bgm_type: Optional[str] = "random"
@@ -306,23 +260,6 @@ class TaskVideoRequest(VideoParams, BaseModel):
     video_count: int = Field(default=1, ge=1, le=5)
     video_clip_duration: int = Field(default=5, ge=1, le=15)
     n_threads: Optional[int] = Field(default=2, ge=1, le=16)
-    confirm_aigei_charge: StrictBool = Field(
-        default=False,
-        exclude=True,
-        description="Allow Aigei to charge copper coins for this task's video downloads.",
-    )
-
-    # A request without voice_name uses the same Edge voice as /audio and
-    # /subtitle. Edge TTS accepts no empty voice, so with the empty default
-    # of VideoParams the task failed at the audio stage, after the LLM calls.
-    voice_name: RequestVoiceName = DEFAULT_REQUEST_VOICE_NAME
-
-    # Every /videos task renders, and the render reads the frame size from the
-    # aspect ratio. A null one was accepted here and failed the task with
-    # "None is not a valid VideoAspect" after the script and narration steps.
-    # VideoParams keeps the field optional for the CLI, which rejects a null
-    # in its own preflight, and for stored tasks.
-    video_aspect: VideoAspect = VideoAspect.portrait
 
 
 class TaskQueryRequest(BaseModel):
